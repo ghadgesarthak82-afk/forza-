@@ -1,0 +1,346 @@
+@import "tailwindcss";
+@import "@fontsource/barlow/500.css";
+@import "@fontsource/barlow/700.css";
+@import "@fontsource/barlow/800-italic.css";
+@import "@fontsource/barlow-condensed/800-italic.css";
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #081827;
+  color: white;
+  font-family: Barlow, sans-serif;
+  user-select: none;
+  touch-action: none;
+}
+main,
+.hud,
+.overlay,
+.loading {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+.hud {
+  --gap: clamp(20px, 3vw, 60px);
+  --meter: min(21vw, 32vh, 320px);
+  background:
+    linear-gradient(#0c172c55, transparent 22%, transparent 68%, #030c1b60),
+    radial-gradient(ellipse at center, transparent 50%, #09142a33);
+  pointer-events: none;
+}
+button {
+  pointer-events: auto;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font: inherit;
+  transition: 0.18s;
+}
+button:hover {
+  color: #48f3ff;
+  background: #ffffff20;
+}
+button:active {
+  transform: scale(0.95);
+}
+.loc,
+.status,
+footer,
+.notice {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  filter: drop-shadow(0 2px 6px #051322a8);
+}
+.loc,
+.status {
+  top: var(--gap);
+}
+.loc {
+  left: var(--gap);
+  align-items: flex-start;
+  gap: 12px;
+  text-shadow: 0 2px 7px #0715299c;
+}
+.loc > svg {
+  width: 34px;
+  height: 34px;
+  color: #42f1ff;
+  stroke-width: 2.4;
+}
+.loc strong {
+  font-size: clamp(23px, 2.2vw, 38px);
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+.loc span,
+.status span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: clamp(13px, 1.05vw, 19px);
+  font-weight: 700;
+  letter-spacing: 0.035em;
+}
+.loc span {
+  margin-top: 8px;
+}
+.loc span svg {
+  color: #43efff;
+  width: 18px;
+  height: 18px;
+  stroke-width: 2.6;
+}
+.loc i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #fffd;
+}
+.status {
+  right: var(--gap);
+}
+.status span,
+.status button,
+footer,
+.notice,
+.touch button {
+  background: #07111f99;
+  border: 1px solid #ffffff40;
+  backdrop-filter: blur(10px);
+  border-radius: 50px;
+}
+.status span {
+  padding: 7px 14px;
+  font-size: 13px;
+}
+.status em {
+  background: #54f6c3;
+  width: 6px;
+  height: 6px;
+  border-radius: 100%;
+  box-shadow: 0 0 8px #53ffc3;
+}
+.status button {
+  width: 42px;
+  height: 42px;
+}
+.status button:hover,
+footer button:hover {
+  background: #102637dd;
+}
+.dial,
+.map {
+  position: absolute;
+  filter: drop-shadow(0 4px 9px #0006);
+}
+.dial {
+  bottom: calc(var(--gap) * 0.68);
+  right: calc(var(--gap) * 0.8);
+  width: var(--meter);
+  text-anchor: middle;
+}
+.digits {
+  font: italic 800 90px "Barlow Condensed";
+  letter-spacing: -3px;
+}
+.map {
+  width: calc(var(--meter) * 0.79);
+  aspect-ratio: 1;
+  border-radius: 100%;
+  left: var(--gap);
+  bottom: var(--gap);
+  border: 2px solid #ffffffba;
+  box-shadow:
+    0 0 0 5px #06122277,
+    inset 0 0 20px #061124;
+  background: linear-gradient(135deg, #273f39ef, #11252deb);
+}
+.map svg {
+  border-radius: 50%;
+  overflow: hidden;
+}
+.map b {
+  position: absolute;
+  top: 0;
+  left: calc(50% - 11px);
+  transform-origin: 50% calc(var(--meter) * 0.395);
+  font-size: 13px;
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  background: #fff;
+  text-align: center;
+  color: #10212d;
+}
+footer,
+.notice {
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: var(--gap);
+  gap: 0;
+  padding: 3px 6px;
+  white-space: nowrap;
+}
+footer button {
+  padding: 7px 13px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 24px;
+}
+kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  font: 700 13px Barlow;
+  background: #ffffff19;
+  border: 1px solid #ffffff96;
+  border-radius: 5px;
+}
+.notice {
+  bottom: auto;
+  top: 16%;
+  padding: 10px 24px;
+  font-weight: 700;
+}
+.overlay,
+.loading {
+  background: #040e1aba;
+  backdrop-filter: blur(12px);
+  pointer-events: auto;
+  display: grid;
+  place-items: center;
+}
+.loading {
+  background:
+    linear-gradient(#06132088, #021125e0),
+    url("/alps.jpg") center/cover;
+  align-content: center;
+  font: italic 800 52px "Barlow Condensed";
+}
+.loading small,
+section small {
+  font: 700 13px Barlow;
+  letter-spacing: 4px;
+  color: #45eaff;
+}
+.overlay section {
+  position: relative;
+  background: #071421d9;
+  width: min(92vw, 380px);
+  max-height: 92vh;
+  overflow: auto;
+  padding: 32px;
+  border-radius: 20px;
+  border: 1px solid #ffffff38;
+}
+h1 {
+  font: italic 800 42px "Barlow Condensed";
+  margin: 3px 0 20px;
+}
+section button {
+  background: #ffffff14;
+  width: 100%;
+  border-radius: 10px;
+  padding: 12px;
+  margin-top: 9px;
+  font-weight: 700;
+}
+section button:not(.close):first-of-type,
+section h1 + button {
+  background: #46e8ff;
+  color: #021424;
+}
+.close {
+  position: absolute;
+  top: 8px;
+  right: 14px;
+  width: auto;
+  background: none;
+}
+.row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+}
+.touch {
+  display: none;
+}
+@media (pointer: coarse), (max-width: 740px) {
+  footer {
+    display: none;
+  }
+  .touch {
+    position: absolute;
+    display: flex;
+    gap: 12px;
+    bottom: 16px;
+    left: 16px;
+    right: 16px;
+  }
+  .touch button {
+    height: 56px;
+    width: 56px;
+  }
+  .touch button:nth-child(3) {
+    margin: auto;
+  }
+  .map,
+  .dial {
+    bottom: 90px;
+  }
+  .hud {
+    --meter: min(29vw, 34vh);
+    --gap: 18px;
+  }
+  .status span {
+    font-size: 11px;
+    padding: 5px 9px;
+  }
+  .status {
+    gap: 7px;
+  }
+  .loc {
+    gap: 5px;
+  }
+  .loc > svg {
+    width: 23px;
+    height: 26px;
+  }
+  .loc strong {
+    font-size: 20px;
+  }
+  .loc span {
+    font-size: 12px;
+    margin-top: 4px;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .hud {
+    --meter: 36vw;
+  }
+  .dial,
+  .map {
+    bottom: 12vh;
+  }
+  .touch button {
+    width: 15vw;
+  }
+  .touch {
+    gap: 6px;
+  }
+  .status button {
+    width: 35px;
+    height: 35px;
+  }
+}
